@@ -143,7 +143,24 @@ public class RequiredPropertyNullAssignmentAnalyzer : DiagnosticAnalyzer
 
     private bool IsNullExpression(ExpressionSyntax expression)
     {
-        return expression is LiteralExpressionSyntax literal && 
-               literal.Token.IsKind(SyntaxKind.NullKeyword);
+        return expression switch
+        {
+            // Literal null (e.g., null)
+            LiteralExpressionSyntax literal when literal.Token.IsKind(SyntaxKind.NullKeyword) => true,
+            
+            // default expressions (e.g., default)
+            DefaultExpressionSyntax => true,
+            
+            // default(T) expressions (e.g., default(string))
+            InvocationExpressionSyntax invocation 
+                when invocation.Expression is IdentifierNameSyntax identifier 
+                && identifier.Identifier.ValueText == "default" => true,
+            
+            // Conditional null coalescing that results in null (e.g., someVariable ?? null)
+            BinaryExpressionSyntax binary when binary.Kind() == SyntaxKind.CoalesceExpression &&
+                IsNullExpression(binary.Right) => true,
+            
+            _ => false
+        };
     }
 }
