@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageId>PropertyAnnotationValidation.Analyzers</PackageId>
+    <PackageVersion>1.0.0</PackageVersion>
+    <Authors>Paweł Szulc</Authors>
+    <Company>PSzulc</Company>
+    <Product>Property Annotation Validation Analyzers</Product>
+    <Description>Roslyn analyzers that help ensure required properties are properly initialized in C# DTOs and models. Detects missing required property assignments and null assignments to required properties.</Description>
+    <PackageTags>roslyn;analyzer;validation;required;properties;dto;model;validation;csharp</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/pszulc/PropertyAnnotationValidation.Analyzers</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/pszulc/PropertyAnnotationValidation.Analyzers</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReleaseNotes>Initial release with PAV001 (missing required properties) and PAV002 (null assignments to required properties) analyzers. Created by Paweł Szulc.</PackageReleaseNotes>
+    <Copyright>Copyright © 2025 PSzulc</Copyright>
+    <NoPackageAnalysis>true</NoPackageAnalysis>
+    <IncludeBuildOutput>true</IncludeBuildOutput>
+    <NoWarn>$(NoWarn);RS2008</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="3.3.4" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.5.0" PrivateAssets="all" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <AdditionalFiles Include="Analyzers.ReleaseTracking.md" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="LICENSE" Pack="true" PackagePath="\" />
+    <None Include="CHANGELOG.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+
+</Project>
